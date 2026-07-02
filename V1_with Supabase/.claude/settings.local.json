@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -c \"import openpyxl\")",
+      "Bash(pip show *)",
+      "Bash(npm --version)",
+      "Bash(cd \"C:/Users/Saft/Documents/SustainOS_07_2026/Week1 Homework\" && find / -iname \"extract-text*\" 2>/dev/null | head -5)",
+      "Bash(find / -iname \"extract-text*\" 2>/dev/null | grep -v node_modules | head -10)",
+      "Bash(where extract-text *)",
+      "Bash(mkdir -p \"C:/Users/Saft/AppData/Local/Temp/claude/C--Users-Saft-Documents-SustainOS-07-2026-Week1-Homework/9c20220f-5513-4d0d-a6dd-dd5e52e6d7ef/scratchpad/xlsxread\")",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(node -e ' *)",
+      "Bash(where soffice *)",
+      "Bash(where python *)",
+      "Bash(where py *)",
+      "Bash(node --check \"C:/Users/Saft/AppData/Local/Temp/claude/C--Users-Saft-Documents-SustainOS-07-2026-Week1-Homework/9c20220f-5513-4d0d-a6dd-dd5e52e6d7ef/scratchpad/mockserver/server.js\")",
+      "Bash(node \"C:/Users/Saft/AppData/Local/Temp/claude/C--Users-Saft-Documents-SustainOS-07-2026-Week1-Homework/9c20220f-5513-4d0d-a6dd-dd5e52e6d7ef/scratchpad/mockserver/server.js\")",
+      "Bash(powershell -Command \"Stop-Process -Id 10960 -Force\")"
+    ]
+  }
+}

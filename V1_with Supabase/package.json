@@ -1,0 +1,15 @@
+{
+  "name": "tew-emission-forecast-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TEW Emission Forecast Tool - Scope 1/2 CO2e tracking and forecasting",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.38.0"
+  }
+}

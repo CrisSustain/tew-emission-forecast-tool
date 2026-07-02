@@ -1,0 +1,10 @@
+# Deploy this folder as the site's "Base directory" in Netlify
+# (Site settings -> Build & deploy -> Build settings -> Base directory:
+# v2-netlify-blobs). All paths below are then relative to this folder.
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"

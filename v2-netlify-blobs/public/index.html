@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TEW Emission Forecast Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Code Entry (access gate) -->
+<section id="screen-gate" class="gate">
+  <div class="gate-card">
+    <div class="tew-logo">TEW</div>
+    <h1>Emission Forecast Tool</h1>
+    <p class="gate-sub">Scope 1/2 CO2e Tracking &amp; Forecast</p>
+    <form id="gate-form">
+      <label for="gate-code">Access code</label>
+      <input id="gate-code" type="password" autocomplete="off" placeholder="Enter code" required />
+      <button type="submit" class="btn-primary">Log in</button>
+      <p id="gate-error" class="gate-error" hidden></p>
+    </form>
+  </div>
+</section>
+
+<!-- App shell -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="tew-logo small">TEW</div>
+    <nav id="main-nav" class="main-nav"></nav>
+    <div class="topbar-right">
+      <span id="role-badge" class="role-badge"></span>
+      <button id="logout-btn" class="btn-ghost">Log out</button>
+    </div>
+  </header>
+
+  <main id="view-root" class="view-root">
+
+    <section id="view-dashboard" class="view">
+      <h2>Overview</h2>
+      <div class="basis-toggle" id="basis-toggle-dashboard"></div>
+      <div class="kpi-row" id="kpi-cards"></div>
+      <div class="card chart-card-compact">
+        <canvas id="chart-compact"></canvas>
+      </div>
+    </section>
+
+    <section id="view-chart" class="view">
+      <h2>Monthly Trend Chart</h2>
+      <div class="basis-toggle" id="basis-toggle-chart"></div>
+      <div class="card">
+        <canvas id="chart-full"></canvas>
+      </div>
+      <p class="legend-note">Solid = actuals · dashed = forecast · reference basis shown as comparison line.</p>
+    </section>
+
+    <section id="view-comparison" class="view">
+      <h2>Comparison View</h2>
+      <div id="comparison-years" class="year-picker"></div>
+      <div class="card">
+        <table id="comparison-table" class="data-table"></table>
+      </div>
+    </section>
+
+    <section id="view-dateneingabe" class="view">
+      <h2>Data Entry</h2>
+      <div class="entry-toolbar">
+        <label for="entry-year">Year</label>
+        <select id="entry-year"></select>
+        <button id="reminder-btn" class="btn-secondary">Send Reminder</button>
+        <span id="reminder-status" class="reminder-status"></span>
+      </div>
+      <div class="card">
+        <table id="entry-table" class="data-table entry-table"></table>
+      </div>
+      <button id="save-entry-btn" class="btn-primary">Save</button>
+      <span id="save-status" class="save-status"></span>
+    </section>
+
+    <section id="view-export" class="view">
+      <h2>Export / Report</h2>
+      <div class="export-actions">
+        <button id="download-pdf-btn" class="btn-primary">Download PDF</button>
+        <button id="download-csv-btn" class="btn-secondary">Download CSV</button>
+      </div>
+      <div id="pdf-preview" class="a4-page"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
