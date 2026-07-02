@@ -7,7 +7,7 @@ const CATEGORY_FIELDS = ['scope1_stationary_t', 'scope1_mobile_t', 'scope2_t'];
 exports.handler = handleErrors(async (event) => {
   if (event.httpMethod === 'GET') {
     requireRole(event, ['owner', 'management']);
-    const rows = await getAnnualLegacyValues();
+    const rows = await getAnnualLegacyValues(event);
     const sorted = [...rows].sort((a, b) => a.year - b.year);
     return json(200, { rows: sorted });
   }
@@ -33,7 +33,7 @@ exports.handler = handleErrors(async (event) => {
       row[field] = v;
     }
 
-    const saved = await upsertAnnualLegacyValue(row);
+    const saved = await upsertAnnualLegacyValue(event, row);
     return json(200, { row: saved });
   }
 

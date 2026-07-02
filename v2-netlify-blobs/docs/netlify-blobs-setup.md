@@ -21,11 +21,12 @@ deployment is which folder Netlify treats as the site root.
 4. Publish directory: `public` (already set via `netlify.toml`, Netlify
    should pick it up automatically once Base directory is set).
 
-Netlify Blobs is built into every Netlify site. In practice, automatic
-site/token detection has proven unreliable on some deploys (observed error:
-"The environment has not been configured to use Netlify Blobs"), so this
-build configures it explicitly with a site ID + access token — see step 4.
-Both come from Netlify itself, not a third-party service.
+Netlify Blobs is built into every Netlify site — no signup, no API key.
+One thing worth knowing: these functions use the classic
+`exports.handler = (event) => {}` signature (Netlify's "Lambda
+compatibility mode"), which does not get the Blobs environment
+auto-injected. `_shared/blobs.js` calls `connectLambda(event)` before
+`getStore()` to handle that — nothing you need to configure.
 
 ## 3. Generate your access codes
 
@@ -63,14 +64,7 @@ REMINDER_EMAIL=eckaiser@gmail.com
 DEFAULT_REFERENCE_BASIS=prior_year
 ```
 
-Then add two more, specific to your site (no shared placeholder possible —
-each Netlify site has its own ID and needs its own access token):
-
-- **`NETLIFY_BLOBS_SITE_ID`** — Site settings → General → Site details →
-  copy the **Site ID**.
-- **`NETLIFY_BLOBS_TOKEN`** — click your avatar (top right) → User settings
-  → Applications → **New access token**. Give it any name, no special
-  scopes needed. Copy the token immediately (Netlify only shows it once).
+That's it — no Blobs-specific variables needed.
 
 ## 5. Deploy
 

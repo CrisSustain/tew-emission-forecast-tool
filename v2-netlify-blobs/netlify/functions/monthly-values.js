@@ -11,7 +11,7 @@ function isFiniteOrNull(v) {
 exports.handler = handleErrors(async (event) => {
   if (event.httpMethod === 'GET') {
     requireRole(event, ['owner', 'management']);
-    const rows = await getMonthlyValues();
+    const rows = await getMonthlyValues(event);
     const sorted = [...rows].sort((a, b) => a.year - b.year || a.month - b.month);
     return json(200, { rows: sorted });
   }
@@ -42,7 +42,7 @@ exports.handler = handleErrors(async (event) => {
       row[field] = v;
     }
 
-    const saved = await upsertMonthlyValue(row);
+    const saved = await upsertMonthlyValue(event, row);
     return json(200, { row: saved });
   }
 

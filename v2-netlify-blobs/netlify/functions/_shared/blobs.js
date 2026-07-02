@@ -1,19 +1,15 @@
-const { getStore } = require('@netlify/blobs');
+const { connectLambda, getStore } = require('@netlify/blobs');
 
-// A single Blobs store holds the whole (small) dataset. Zero-config
-// getStore(name) relies on Netlify auto-injecting site/token context into
-// the function, which has proven unreliable on some deploys (observed:
-// "The environment has not been configured to use Netlify Blobs" in
-// production). Falling back to explicit config with a site-scoped access
-// token sidesteps that — both values come from Netlify itself (Site
-// settings -> General -> Site details for the ID; User settings ->
-// Applications -> New access token), no third-party account needed.
-function dataStore() {
-  const siteID = process.env.NETLIFY_BLOBS_SITE_ID;
-  const token = process.env.NETLIFY_BLOBS_TOKEN;
-  if (siteID && token) {
-    return getStore({ name: 'tew-emission-forecast', siteID, token });
-  }
+// A single Blobs store holds the whole (small) dataset.
+//
+// This project's functions use the classic `exports.handler = (event) => {}`
+// signature, which Netlify treats as "Lambda compatibility mode" — in that
+// mode Netlify does NOT auto-inject the Blobs environment context, so
+// getStore(name) fails with "The environment has not been configured to
+// use Netlify Blobs" unless connectLambda(event) is called first. See:
+// https://github.com/netlify/blobs (README, "Lambda compatibility mode").
+function dataStore(event) {
+  connectLambda(event);
   return getStore('tew-emission-forecast');
 }
 
